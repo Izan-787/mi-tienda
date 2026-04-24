@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Mi tienda</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+    }
+
+    .producto {
+      border: 1px solid #ccc;
+      padding: 20px;
+      margin: 20px;
+      display: inline-block;
+    }
+
+    button {
+      padding: 10px;
+      background: green;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <h1>Mi tienda</h1>
+
+  <div class="producto">
+
+    <h2>Camiseta básica</h2>
+
+    <p id="precio">20€</p>
+
+    <label>Cantidad:</label><br>
+    <input type="number" id="cantidad" value="1" min="1" onchange="actualizarPrecio()">
+
+    <br><br>
+
+    <label>Color:</label><br>
+    <select>
+      <option>Rojo</option>
+      <option>Azul</option>
+    </select>
+
+    <br><br>
+
+    <button onclick="pagarBizum()">Pagar con Bizum</button>
+
+    <p id="mensaje"></p>
+
+  </div>
+
+  <script>
+    function actualizarPrecio() {
+      let cantidad = document.getElementById("cantidad").value;
+      let total = cantidad * 20;
+      document.getElementById("precio").innerText = total + "€";
+    }
+
+    function pagarBizum() {
+      let cantidad = document.getElementById("cantidad").value;
+      let total = cantidad * 20;
+
+      document.getElementById("mensaje").innerText =
+        "Envía " + total + "€ por Bizum al 600123123. Concepto: Camiseta";
+    }
+  </script>
+
+</body>
+
+</html>
